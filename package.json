@@ -1,6 +1,6 @@
 
   {
-      "name": "Thinking Styles Assessment Website",
+      "name": "thinking-styles-assessment",
       "version": "0.1.0",
       "private": true,
       "dependencies": {
