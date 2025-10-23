@@ -229,6 +229,47 @@ export function AssessmentReport({ assessment, userName, onBack, isOrganizationa
             </div>
           </CardHeader>
           <CardContent className="space-y-6">
+            {/* Executive Summary */}
+            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl border-2 border-blue-200">
+              <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
+                <FileText className="h-5 w-5 text-blue-600" />
+                Executive Summary
+              </h3>
+              <div className="space-y-3">
+                <p className="text-sm leading-relaxed">
+                  <strong>Profile:</strong> Your assessment reveals a <strong>{mainStyle}</strong> {assessment.type === 'kolb' ? 'learning' : assessment.type === 'sternberg' ? 'thinking' : 'decision-making'} style. {styleDescription}
+                </p>
+                <div className="grid md:grid-cols-3 gap-4 mt-4">
+                  <div className="bg-white/80 p-3 rounded-lg">
+                    <div className="text-xs text-muted-foreground mb-1">Primary Strength</div>
+                    <div className="text-sm font-semibold text-green-700">
+                      {insights.strengths[0]}
+                    </div>
+                  </div>
+                  <div className="bg-white/80 p-3 rounded-lg">
+                    <div className="text-xs text-muted-foreground mb-1">Focus Area</div>
+                    <div className="text-sm font-semibold text-orange-700">
+                      {insights.weaknesses[0]}
+                    </div>
+                  </div>
+                  <div className="bg-white/80 p-3 rounded-lg">
+                    <div className="text-xs text-muted-foreground mb-1">Key Action</div>
+                    <div className="text-sm font-semibold text-blue-700">
+                      {insights.improvements[0]}
+                    </div>
+                  </div>
+                </div>
+                {isOrganizational && (
+                  <div className="bg-white/80 p-3 rounded-lg mt-4">
+                    <div className="text-xs text-muted-foreground mb-1">Organizational Application</div>
+                    <div className="text-sm font-semibold text-purple-700">
+                      {insights.organizationalFit[0]}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
             <div>
               <p className="text-muted-foreground">{styleDescription}</p>
             </div>
