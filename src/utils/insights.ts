@@ -6,9 +6,10 @@ export interface AssessmentInsights {
   improvements: string[];
   organizationalFit: string[];
   continuousReview: string[];
+  careerPaths?: string[];
 }
 
-export function generateKolbInsights(style: KolbStyle, scores: AssessmentScore['kolb']['scores']): AssessmentInsights {
+export function generateKolbInsights(style: KolbStyle, scores: NonNullable<AssessmentScore['kolb']>['scores']): AssessmentInsights {
   const insights: AssessmentInsights = {
     strengths: [],
     weaknesses: [],
@@ -167,7 +168,7 @@ export function generateKolbInsights(style: KolbStyle, scores: AssessmentScore['
   return insights;
 }
 
-export function generateSternbergInsights(style: SternbergStyle, scores: AssessmentScore['sternberg']['scores']): AssessmentInsights {
+export function generateSternbergInsights(style: SternbergStyle, scores: NonNullable<AssessmentScore['sternberg']>['scores']): AssessmentInsights {
   const insights: AssessmentInsights = {
     strengths: [],
     weaknesses: [],
@@ -297,7 +298,7 @@ export function generateSternbergInsights(style: SternbergStyle, scores: Assessm
   return insights;
 }
 
-export function generateDualProcessInsights(style: DualProcessStyle, scores: AssessmentScore['dualProcess']['scores']): AssessmentInsights {
+export function generateDualProcessInsights(style: DualProcessStyle, scores: NonNullable<AssessmentScore['dualProcess']>['scores']): AssessmentInsights {
   const insights: AssessmentInsights = {
     strengths: [],
     weaknesses: [],
@@ -339,6 +340,15 @@ export function generateDualProcessInsights(style: DualProcessStyle, scores: Ass
         'Develop: Analytical thinking and systematic evaluation',
         'Leverage: Quick decision-making in time-sensitive situations'
       ];
+      insights.careerPaths = [
+        'Emergency Services (Paramedic, Firefighter, Police Officer)',
+        'Sales and Business Development',
+        'Customer Service and Support',
+        'Trading and Financial Markets',
+        'Sports Coaching and Management',
+        'Public Relations and Media',
+        'Entrepreneurship and Startups'
+      ];
       break;
 
     case 'Reflective':
@@ -372,6 +382,15 @@ export function generateDualProcessInsights(style: DualProcessStyle, scores: Ass
         'Monitor: Speed of decision-making when urgency is required',
         'Develop: Intuitive judgment and rapid response capabilities',
         'Leverage: Analytical depth in strategic decisions'
+      ];
+      insights.careerPaths = [
+        'Research and Development',
+        'Data Analysis and Business Intelligence',
+        'Financial Planning and Investment Analysis',
+        'Legal Profession',
+        'Academia and Education',
+        'Quality Assurance and Control',
+        'Strategic Consulting'
       ];
       break;
 
@@ -407,6 +426,15 @@ export function generateDualProcessInsights(style: DualProcessStyle, scores: Ass
         'Develop: Both intuitive and analytical capabilities further',
         'Leverage: Adaptability across varying business situations'
       ];
+      insights.careerPaths = [
+        'Project Management',
+        'General Management',
+        'Consulting',
+        'Human Resources',
+        'Operations Management',
+        'Product Management',
+        'Business Development'
+      ];
       break;
   }
 
@@ -427,6 +455,7 @@ export function getAssessmentInsights(assessment: any): AssessmentInsights {
     weaknesses: [],
     improvements: [],
     organizationalFit: [],
-    continuousReview: []
+    continuousReview: [],
+    careerPaths: []
   };
 }

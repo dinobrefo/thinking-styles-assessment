@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { User, Assessment } from '../types';
 import { getUserAssessments, getUserReflections } from '../utils/storage';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
-import { BookOpen, FileText, TrendingUp, LogOut, Eye, Info, BarChart3, Home } from 'lucide-react';
+import { BookOpen, FileText, TrendingUp, LogOut, Eye, Info, BarChart3, Home, GraduationCap, Lightbulb, Target } from 'lucide-react';
 import { AssessmentTaking } from './AssessmentTaking';
 import { AssessmentReport } from './AssessmentReport';
 import { FrameworkInfo } from './FrameworkInfo';
@@ -125,31 +125,35 @@ export function StudentDashboard({ user, onLogout }: StudentDashboardProps) {
 
           <TabsContent value="dashboard" className="space-y-6">
         <div className="grid gap-6 md:grid-cols-3">
-          <Card>
+          <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
+              <div className="flex items-center justify-center w-16 h-16 rounded-full bg-blue-500 text-white mb-4 mx-auto">
+                <GraduationCap className="h-8 w-8" />
+              </div>
+              <CardTitle className="flex items-center gap-2 justify-center">
                 <BookOpen className="h-5 w-5" />
                 Your Learning Style
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="text-center">
                 Discover how you learn
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {hasCompletedAssessment('kolb') ? (
                 <>
-                  <Badge variant="secondary">Completed</Badge>
+                  <Badge variant="secondary" className="mx-auto block w-fit">Completed</Badge>
                   <div className="space-y-2">
                     <Button 
-                      className="w-full" 
-                      variant="outline"
+                      className="w-full bg-blue-500 hover:bg-blue-600" 
+                      variant="default"
                       onClick={() => setViewingReport(getLatestAssessment('kolb'))}
                     >
                       <Eye className="mr-2 h-4 w-4" />
                       View Report
                     </Button>
                     <Button 
-                      className="w-full"
+                      className="w-full bg-blue-400 hover:bg-blue-500 text-blue-900"
+                      variant="secondary"
                       onClick={() => setActiveAssessment('kolb')}
                     >
                       Retake Assessment
@@ -158,7 +162,7 @@ export function StudentDashboard({ user, onLogout }: StudentDashboardProps) {
                 </>
               ) : (
                 <Button 
-                  className="w-full"
+                  className="w-full bg-blue-500 hover:bg-blue-600"
                   onClick={() => setActiveAssessment('kolb')}
                 >
                   Start Assessment
@@ -167,31 +171,35 @@ export function StudentDashboard({ user, onLogout }: StudentDashboardProps) {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
+              <div className="flex items-center justify-center w-16 h-16 rounded-full bg-green-500 text-white mb-4 mx-auto">
+                <Lightbulb className="h-8 w-8" />
+              </div>
+              <CardTitle className="flex items-center gap-2 justify-center">
                 <BookOpen className="h-5 w-5" />
                 Your Thinking Style
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="text-center">
                 Understand how you think
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {hasCompletedAssessment('sternberg') ? (
                 <>
-                  <Badge variant="secondary">Completed</Badge>
+                  <Badge variant="secondary" className="mx-auto block w-fit">Completed</Badge>
                   <div className="space-y-2">
                     <Button 
-                      className="w-full" 
-                      variant="outline"
+                      className="w-full bg-green-500 hover:bg-green-600" 
+                      variant="default"
                       onClick={() => setViewingReport(getLatestAssessment('sternberg'))}
                     >
                       <Eye className="mr-2 h-4 w-4" />
                       View Report
                     </Button>
                     <Button 
-                      className="w-full"
+                      className="w-full bg-green-400 hover:bg-green-500 text-green-900"
+                      variant="secondary"
                       onClick={() => setActiveAssessment('sternberg')}
                     >
                       Retake Assessment
@@ -200,7 +208,7 @@ export function StudentDashboard({ user, onLogout }: StudentDashboardProps) {
                 </>
               ) : (
                 <Button 
-                  className="w-full"
+                  className="w-full bg-green-500 hover:bg-green-600"
                   onClick={() => setActiveAssessment('sternberg')}
                 >
                   Start Assessment
@@ -209,31 +217,35 @@ export function StudentDashboard({ user, onLogout }: StudentDashboardProps) {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="bg-gradient-to-br from-amber-50 to-amber-100 border-amber-200">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
+              <div className="flex items-center justify-center w-16 h-16 rounded-full bg-amber-500 text-white mb-4 mx-auto">
+                <Target className="h-8 w-8" />
+              </div>
+              <CardTitle className="flex items-center gap-2 justify-center">
                 <BookOpen className="h-5 w-5" />
                 Your Decision Style
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="text-center">
                 Learn how you make decisions
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {hasCompletedAssessment('dual-process') ? (
                 <>
-                  <Badge variant="secondary">Completed</Badge>
+                  <Badge variant="secondary" className="mx-auto block w-fit">Completed</Badge>
                   <div className="space-y-2">
                     <Button 
-                      className="w-full" 
-                      variant="outline"
+                      className="w-full bg-amber-500 hover:bg-amber-600" 
+                      variant="default"
                       onClick={() => setViewingReport(getLatestAssessment('dual-process'))}
                     >
                       <Eye className="mr-2 h-4 w-4" />
                       View Report
                     </Button>
                     <Button 
-                      className="w-full"
+                      className="w-full bg-amber-400 hover:bg-amber-500 text-amber-900"
+                      variant="secondary"
                       onClick={() => setActiveAssessment('dual-process')}
                     >
                       Retake Assessment
@@ -242,7 +254,7 @@ export function StudentDashboard({ user, onLogout }: StudentDashboardProps) {
                 </>
               ) : (
                 <Button 
-                  className="w-full"
+                  className="w-full bg-amber-500 hover:bg-amber-600"
                   onClick={() => setActiveAssessment('dual-process')}
                 >
                   Start Assessment

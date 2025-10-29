@@ -315,6 +315,98 @@ export function ParentDashboard({ user, onLogout }: ParentDashboardProps) {
                       )}
                     </CardContent>
                   </Card>
+                  
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <BookOpen className="h-5 w-5" />
+                        Educational Resources & Articles
+                      </CardTitle>
+                      <CardDescription>
+                        Helpful materials to support {child.name}'s development
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="p-4 bg-blue-50 rounded-lg">
+                          <h4 className="font-medium mb-2">Learning Style Resources</h4>
+                          <ul className="space-y-2 text-sm">
+                            <li>
+                              <a href="https://www.learning-styles-online.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                                Understanding Different Learning Styles
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.educationcorner.com/multiple-intelligences.html" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                                Multiple Intelligences in Education
+                              </a>
+                            </li>
+                          </ul>
+                        </div>
+                        <div className="p-4 bg-green-50 rounded-lg">
+                          <h4 className="font-medium mb-2">Thinking Style Resources</h4>
+                          <ul className="space-y-2 text-sm">
+                            <li>
+                              <a href="https://www.psychologytoday.com/us/basics/critical-thinking" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                                Developing Critical Thinking Skills
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.mindtools.com/pages/article/newCT_02.htm" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                                Creative Thinking Techniques
+                              </a>
+                            </li>
+                          </ul>
+                        </div>
+                        <div className="p-4 bg-amber-50 rounded-lg">
+                          <h4 className="font-medium mb-2">Decision-Making Resources</h4>
+                          <ul className="space-y-2 text-sm">
+                            <li>
+                              <a href="https://www.mindtools.com/pages/article/newTED_03.htm" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                                Improving Decision-Making Skills
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.forbes.com/sites/forbescoachescouncil/2018/07/20/teaching-children-to-make-better-decisions/?sh=5c8e8f4d7c7e" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                                Teaching Children Better Decision-Making
+                              </a>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                  
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Educational Materials</CardTitle>
+                      <CardDescription>
+                        Activities and tools tailored to {child.name}'s learning profile
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-purple-50 rounded-lg">
+                          <h4 className="font-medium mb-1">Interactive Learning Activities</h4>
+                          <p className="text-sm text-muted-foreground">
+                            Engage {child.name} with hands-on experiments, group projects, and real-world problem-solving tasks.
+                          </p>
+                        </div>
+                        <div className="p-3 bg-purple-50 rounded-lg">
+                          <h4 className="font-medium mb-1">Digital Tools & Apps</h4>
+                          <p className="text-sm text-muted-foreground">
+                            Explore educational technology that matches {child.name}'s learning preferences.
+                          </p>
+                        </div>
+                        <div className="p-3 bg-purple-50 rounded-lg">
+                          <h4 className="font-medium mb-1">Reading Materials</h4>
+                          <p className="text-sm text-muted-foreground">
+                            Provide texts and resources that align with {child.name}'s thinking style.
+                          </p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </TabsContent>
               );
             })}

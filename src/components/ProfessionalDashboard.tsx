@@ -4,8 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/
 import { Badge } from './ui/badge';
 import { User, Assessment } from '../types';
 import { getUserAssessments } from '../utils/storage';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from 'recharts';
-import { Building2, FileText, TrendingUp, LogOut, Eye, GraduationCap, Lightbulb, Brain, BarChart3 } from 'lucide-react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, LabelList } from 'recharts';
+import { Building2, FileText, TrendingUp, LogOut, Eye, GraduationCap, Lightbulb, Brain, BarChart3, Users } from 'lucide-react';
 import { AssessmentTaking } from './AssessmentTaking';
 import { AssessmentReport } from './AssessmentReport';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
@@ -148,11 +148,12 @@ export function ProfessionalDashboard({ user, onLogout }: ProfessionalDashboardP
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 lg:w-[800px]">
+          <TabsList className="grid w-full grid-cols-5 lg:w-[1000px]">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="assessments">Assessments</TabsTrigger>
             <TabsTrigger value="track-record">Track Record</TabsTrigger>
             <TabsTrigger value="reflections">Reflections</TabsTrigger>
+            <TabsTrigger value="supervisor">Supervisor</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview" className="space-y-6">
@@ -200,7 +201,7 @@ export function ProfessionalDashboard({ user, onLogout }: ProfessionalDashboardP
               </Card>
             </div>
 
-            {/* Cognitive Profile Overview */}
+            {/* Cognitive Profile Overview - Simplified Visualization */}
             {allAssessmentsCompleted && (
               <Card>
                 <CardHeader>
@@ -210,24 +211,62 @@ export function ProfessionalDashboard({ user, onLogout }: ProfessionalDashboardP
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <ResponsiveContainer width="100%" height={400}>
-                    <RadarChart data={radarData}>
-                      <PolarGrid />
-                      <PolarAngleAxis 
-                        dataKey="dimension" 
-                        tick={{ fontSize: 11 }}
-                      />
-                      <PolarRadiusAxis angle={90} domain={[0, 25]} />
-                      <Radar 
-                        name="Score" 
-                        dataKey="score" 
-                        stroke="#8b5cf6" 
-                        fill="#8b5cf6" 
-                        fillOpacity={0.6} 
-                      />
-                      <Tooltip />
-                    </RadarChart>
-                  </ResponsiveContainer>
+                  <div className="h-80 bg-gradient-to-br from-purple-50/50 to-indigo-50/50 rounded-xl p-4">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart 
+                        data={radarData}
+                        margin={{ top: 20, right: 30, left: 20, bottom: 60 }}
+                      >
+                        <CartesianGrid 
+                          strokeDasharray="3 3" 
+                          stroke="hsl(var(--border))"
+                          strokeOpacity={0.3}
+                        />
+                        <XAxis 
+                          dataKey="dimension" 
+                          angle={-20}
+                          textAnchor="end"
+                          height={80}
+                          tick={{ fill: 'hsl(var(--foreground))' }}
+                          stroke="hsl(var(--border))"
+                        />
+                        <YAxis 
+                          domain={[0, 25]}
+                          tick={{ fill: 'hsl(var(--muted-foreground))' }}
+                          stroke="hsl(var(--border))"
+                        />
+                        <Tooltip 
+                          formatter={(value) => [`${value} points`, 'Score']}
+                          labelFormatter={(label) => `Dimension: ${label}`}
+                        />
+                        <Bar 
+                          dataKey="score" 
+                          radius={[8, 8, 0, 0]}
+                          fill="#8b5cf6"
+                        >
+                          <LabelList 
+                            dataKey="score" 
+                            position="top" 
+                            style={{ fill: 'hsl(var(--foreground))', fontWeight: 'bold' }}
+                          />
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="bg-purple-50 p-4 rounded-lg border border-purple-200 mt-4">
+                    <h4 className="font-semibold mb-2">Understanding Your Cognitive Profile</h4>
+                    <p className="text-sm mb-2">
+                      This profile shows your strengths across different cognitive dimensions:
+                    </p>
+                    <ul className="text-xs space-y-1">
+                      <li>• <strong>Learning Agility</strong>: Concrete Experience, Reflective Observation, Abstract Conceptualization, Active Experimentation</li>
+                      <li>• <strong>Thinking Diversity</strong>: Analytical, Creative, and Practical Thinking</li>
+                      <li>• <strong>Decision Intelligence</strong>: Intuitive (System 1) and Reflective (System 2) Decision-Making</li>
+                    </ul>
+                    <p className="text-xs mt-2">
+                      Higher scores indicate stronger capabilities in those areas. A balanced profile shows versatility across cognitive dimensions.
+                    </p>
+                  </div>
                 </CardContent>
               </Card>
             )}
@@ -452,6 +491,93 @@ export function ProfessionalDashboard({ user, onLogout }: ProfessionalDashboardP
               userId={user.id}
               onViewAssessment={(assessment) => setViewingReport(assessment)}
             />
+          </TabsContent>
+
+          <TabsContent value="supervisor" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Users className="h-5 w-5" />
+                  Team Assessment Review
+                </CardTitle>
+                <CardDescription>
+                  Review and provide feedback on team members' cognitive assessments
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  <div className="p-4 bg-blue-50 rounded-lg">
+                    <h4 className="font-semibold mb-2">Supervisor Tools</h4>
+                    <p className="text-sm mb-3">
+                      As a professional, you can review team members' cognitive profiles to better understand their strengths 
+                      and development areas. This information can help with team composition, role alignment, and 
+                      personalized development planning.
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="p-3 bg-white rounded-lg">
+                        <h5 className="font-medium mb-1">Team Cognitive Diversity</h5>
+                        <p className="text-xs text-muted-foreground">
+                          Analyze the cognitive diversity of your team to identify complementary strengths
+                        </p>
+                      </div>
+                      <div className="p-3 bg-white rounded-lg">
+                        <h5 className="font-medium mb-1">Individual Development</h5>
+                        <p className="text-xs text-muted-foreground">
+                          Provide personalized feedback based on cognitive profiles
+                        </p>
+                      </div>
+                      <div className="p-3 bg-white rounded-lg">
+                        <h5 className="font-medium mb-1">Role Alignment</h5>
+                        <p className="text-xs text-muted-foreground">
+                          Match team members to roles that align with their cognitive strengths
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Feedback & Recommendations</CardTitle>
+                      <CardDescription>
+                        Provide guidance based on team members' cognitive profiles
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="p-4 bg-green-50 rounded-lg">
+                          <h4 className="font-medium mb-2">Leveraging Cognitive Strengths</h4>
+                          <ul className="text-sm space-y-1">
+                            <li>• Assign tasks that align with individual cognitive preferences</li>
+                            <li>• Create diverse teams that balance different thinking styles</li>
+                            <li>• Provide development opportunities in weaker areas</li>
+                          </ul>
+                        </div>
+                        <div className="p-4 bg-amber-50 rounded-lg">
+                          <h4 className="font-medium mb-2">Team Composition Tips</h4>
+                          <ul className="text-sm space-y-1">
+                            <li>• Balance analytical and creative thinkers in problem-solving teams</li>
+                            <li>• Include both intuitive and reflective decision-makers in planning</li>
+                            <li>• Ensure diverse learning styles in training and development initiatives</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <div className="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Lightbulb className="h-4 w-4" />
+                      Collaborative Professional Growth
+                    </h4>
+                    <p className="text-sm">
+                      Use these cognitive insights to foster collaborative professional growth. Share feedback with team 
+                      members to help them understand their profiles and how to leverage their strengths while developing 
+                      in areas that align with organizational goals.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
         </Tabs>
       </main>

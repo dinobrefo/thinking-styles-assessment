@@ -174,33 +174,7 @@ export function AssessmentReport({ assessment, userName, onBack, isOrganizationa
     return null;
   };
 
-  // Custom label for radar chart
-  const CustomRadarLabel = ({ cx, cy, midAngle, outerRadius, payload }: any) => {
-    // Ensure all values are valid numbers
-    if (typeof cx !== 'number' || typeof cy !== 'number' || 
-        typeof midAngle !== 'number' || typeof outerRadius !== 'number' ||
-        isNaN(cx) || isNaN(cy) || isNaN(midAngle) || isNaN(outerRadius)) {
-      return null;
-    }
 
-    const RADIAN = Math.PI / 180;
-    const radius = outerRadius + 30;
-    const x = cx + radius * Math.cos(-midAngle * RADIAN);
-    const y = cy + radius * Math.sin(-midAngle * RADIAN);
-
-    return (
-      <text 
-        x={x} 
-        y={y} 
-        fill="hsl(var(--foreground))"
-        textAnchor={x > cx ? 'start' : 'end'} 
-        dominantBaseline="central"
-        className="text-sm font-medium"
-      >
-        {payload.shortName || payload.name}
-      </text>
-    );
-  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
@@ -282,41 +256,66 @@ export function AssessmentReport({ assessment, userName, onBack, isOrganizationa
               <div className="space-y-6">
                 {assessment.type === 'kolb' ? (
                   <>
-                    {/* Radar Chart */}
+                    {/* Simplified Bar Chart for better understanding */}
                     <div className="h-80 bg-gradient-to-br from-blue-50/50 to-indigo-50/50 rounded-xl p-4">
                       <ResponsiveContainer width="100%" height="100%">
-                        <RadarChart data={chartData}>
-                          <defs>
-                            <linearGradient id="radarGradient" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0%" stopColor="hsl(var(--chart-1))" stopOpacity={0.8} />
-                              <stop offset="100%" stopColor="hsl(var(--chart-2))" stopOpacity={0.3} />
-                            </linearGradient>
-                          </defs>
-                          <PolarGrid stroke="hsl(var(--border))" strokeWidth={1.5} />
-                          <PolarAngleAxis 
+                        <BarChart 
+                          data={chartData}
+                          margin={{ top: 20, right: 30, left: 20, bottom: 60 }}
+                        >
+                          <CartesianGrid 
+                            strokeDasharray="3 3" 
+                            stroke="hsl(var(--border))"
+                            strokeOpacity={0.3}
+                          />
+                          <XAxis 
                             dataKey="name" 
-                            tick={CustomRadarLabel}
+                            angle={-15}
+                            textAnchor="end"
+                            height={80}
+                            tick={{ fill: 'hsl(var(--foreground))' }}
                             stroke="hsl(var(--border))"
                           />
-                          <PolarRadiusAxis 
-                            angle={90} 
+                          <YAxis 
                             domain={[0, Math.ceil(maxValue * 1.2)]}
-                            stroke="hsl(var(--border))"
                             tick={{ fill: 'hsl(var(--muted-foreground))' }}
+                            stroke="hsl(var(--border))"
                           />
-                          <Radar 
-                            name="Score" 
+                          <Tooltip content={<CustomTooltip />} cursor={{ fill: 'hsl(var(--muted))', opacity: 0.2 }} />
+                          <Bar 
                             dataKey="value" 
-                            stroke="hsl(var(--chart-1))" 
-                            fill="url(#radarGradient)"
-                            strokeWidth={3}
-                            dot={{ r: 6, fill: 'hsl(var(--chart-1))', strokeWidth: 2, stroke: '#fff' }}
+                            radius={[8, 8, 0, 0]}
                             animationDuration={1500}
                             animationBegin={0}
-                          />
-                          <Tooltip content={<CustomTooltip />} />
-                        </RadarChart>
+                          >
+                            {chartData.map((item: any, index: number) => (
+                              <Cell key={index} fill={item.color} />
+                            ))}
+                            <LabelList 
+                              dataKey="value" 
+                              position="top" 
+                              style={{ fill: 'hsl(var(--foreground))', fontWeight: 'bold' }}
+                            />
+                          </Bar>
+                        </BarChart>
                       </ResponsiveContainer>
+                    </div>
+                    
+                    {/* Learning Style Explanation */}
+                    <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                      <h4 className="font-semibold mb-2">Understanding Your Learning Style</h4>
+                      <p className="text-sm mb-2">
+                        Your learning style shows how you prefer to learn and process information:
+                      </p>
+                      <ul className="text-xs space-y-1">
+                        <li>• <strong>Concrete Experience (CE)</strong>: Learning through hands-on experience and feeling</li>
+                        <li>• <strong>Reflective Observation (RO)</strong>: Learning through watching and reflecting</li>
+                        <li>• <strong>Abstract Conceptualization (AC)</strong>: Learning through thinking and analyzing</li>
+                        <li>• <strong>Active Experimentation (AE)</strong>: Learning through doing and testing</li>
+                      </ul>
+                      <p className="text-xs mt-2">
+                        Higher scores indicate stronger preferences in those areas. A balanced profile shows versatility in learning approaches.
+                      </p>
                     </div>
                     
                     {/* Score bars with labels */}
@@ -563,56 +562,80 @@ export function AssessmentReport({ assessment, userName, onBack, isOrganizationa
           </CardContent>
         </Card>
 
-        {!isOrganizational && ghanaMapping && (
+        {!isOrganizational && (
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BookOpen className="h-5 w-5" />
-                Ghana Education Guidance
+                Education & Career Guidance
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div>
-                <h4 className="mb-2">Recommended SHS Tracks</h4>
-                <div className="flex flex-wrap gap-2">
-                  {ghanaMapping.shsTrack.map((track) => (
-                    <Badge key={track} variant="secondary">
-                      {track}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
+              {ghanaMapping ? (
+                <>
+                  <div>
+                    <h4 className="mb-2">Recommended SHS Tracks</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {ghanaMapping.shsTrack.map((track) => (
+                        <Badge key={track} variant="secondary">
+                          {track}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
 
-              <div>
-                <h4 className="mb-2">Suggested Tertiary Focus Areas</h4>
-                <div className="flex flex-wrap gap-2">
-                  {ghanaMapping.tertiaryFocus.map((area) => (
-                    <Badge key={area} variant="outline">
-                      {area}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
+                  <div>
+                    <h4 className="mb-2">Suggested Tertiary Focus Areas</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {ghanaMapping.tertiaryFocus.map((area) => (
+                        <Badge key={area} variant="outline">
+                          {area}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
 
-              <div>
-                <h4 className="flex items-center gap-2 mb-2">
-                  <Briefcase className="h-4 w-4" />
-                  Career Suggestions
-                </h4>
-                <ul className="list-disc list-inside space-y-1">
-                  {ghanaMapping.careerSuggestions.map((career) => (
-                    <li key={career}>{career}</li>
-                  ))}
-                </ul>
-              </div>
+                  <div>
+                    <h4 className="flex items-center gap-2 mb-2">
+                      <Briefcase className="h-4 w-4" />
+                      Career Suggestions
+                    </h4>
+                    <ul className="list-disc list-inside space-y-1">
+                      {ghanaMapping.careerSuggestions.map((career) => (
+                        <li key={career}>{career}</li>
+                      ))}
+                    </ul>
+                  </div>
 
-              <div className="bg-blue-50 p-4 rounded-lg">
-                <h4 className="flex items-center gap-2 mb-2">
-                  <Lightbulb className="h-4 w-4 text-blue-600" />
-                  Decision-Making Tip
-                </h4>
-                <p className="text-sm">{ghanaMapping.decisionTip}</p>
-              </div>
+                  <div className="bg-blue-50 p-4 rounded-lg">
+                    <h4 className="flex items-center gap-2 mb-2">
+                      <Lightbulb className="h-4 w-4 text-blue-600" />
+                      Decision-Making Tip
+                    </h4>
+                    <p className="text-sm">{ghanaMapping.decisionTip}</p>
+                  </div>
+                </>
+              ) : (
+                insights.careerPaths && insights.careerPaths.length > 0 && (
+                  <div>
+                    <h4 className="flex items-center gap-2 mb-2">
+                      <Briefcase className="h-4 w-4" />
+                      Career Path Recommendations
+                    </h4>
+                    <ul className="list-disc list-inside space-y-1">
+                      {insights.careerPaths.map((career, index) => (
+                        <li key={index}>{career}</li>
+                      ))}
+                    </ul>
+                    <div className="bg-blue-50 p-4 rounded-lg mt-4">
+                      <p className="text-sm">
+                        These career suggestions are based on your decision-making style. Consider how your 
+                        intuitive or analytical approach to decisions might align with different professional paths.
+                      </p>
+                    </div>
+                  </div>
+                )
+              )}
             </CardContent>
           </Card>
         )}
